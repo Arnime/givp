@@ -67,7 +67,7 @@ def _optimizer_worker(
                 ),
             }
         )
-    except BaseException as error:  # The exception must cross the process boundary.
+    except Exception as error:
         send_connection.send(
             {
                 "status": "error",
