@@ -315,11 +315,17 @@ def _check_release_services() -> list[str]:
                 "environment:",
                 "name: pypi",
                 "id-token: write",
-                "pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33",
             ),
             "release.yml: inline PyPI publication misses {snippet!r}",
         )
     )
+    if re.search(
+        r"uses:\s+pypa/gh-action-pypi-publish@[0-9a-f]{40}(?:\s|$)",
+        publish_python,
+    ) is None:
+        errors.append(
+            "release.yml: inline PyPI publication must use an immutable SHA pin"
+        )
     if "uses: ./.github/workflows/publish-python.yml" in release:
         errors.append("release.yml: PyPI trusted publishing cannot use a reusable workflow")
     sync_cpp = _read(".github/workflows/sync-cpp-registries.yml")
