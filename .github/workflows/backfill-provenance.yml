@@ -142,7 +142,7 @@ jobs:
         run: for f in python/dist/*.sigstore.json; do mv "$f" "${f%.json}"; done
 
       - name: Attach sigstore files to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ needs.check-existing.outputs.effective_tag }}
           files: python/dist/*.sigstore
